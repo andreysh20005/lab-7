@@ -1,4 +1,4 @@
-﻿internal class ListActions
+internal class ListActions
 {
     public static void RotateLeft<T>(List<T> list)
     {
@@ -21,8 +21,7 @@
             }
             return;
         }
-
-        HashSet<LinkedListNode<T>> toRemove = new HashSet<LinkedListNode<T>>();
+        List<LinkedListNode<T>> toRemove = new List<LinkedListNode<T>>();
         LinkedListNode<T> first = list.First;
         LinkedListNode<T> last = list.Last;
         LinkedListNode<T> current = first;
@@ -39,7 +38,7 @@
             current = current.Next;
         } while (current != null);
 
-        foreach (LinkedListNode<T> node in toRemove)
+        foreach (var node in toRemove)
         {
             list.Remove(node);
             if (list.Count < 3)
@@ -167,9 +166,9 @@
         }
         Dictionary<string, int[]> info = new Dictionary<string, int[]>()
             {
-                {"15", new int[] { 5001, 0 } },
-                {"20", new int[] { 5001, 0 } },
-                {"25", new int[] { 5001, 0 } },
+                {"15", new int[] { 10000, 0 } },
+                {"20", new int[] { 10000, 0 } },
+                {"25", new int[] { 10000, 0 } },
             };
         using (StreamReader sr = new StreamReader(filePath))
         {
